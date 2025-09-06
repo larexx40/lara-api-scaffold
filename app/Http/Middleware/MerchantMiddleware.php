@@ -2,7 +2,7 @@
 
 namespace App\Http\Middleware;
 
-
+use App\Enums\UserType;
 use App\Traits\ApiResponse;
 use Closure;
 use Illuminate\Http\Request;
@@ -24,7 +24,7 @@ class MerchantMiddleware
     {
         try {
             $user = JWTAuth::parseToken()->authenticate();
-            if (!$user || $user->user_type !== 'merchant') {
+            if (!$user || $user->user_type !== UserType::MERCHANT->value) {
                 return $this->errorResponse(null, Response::HTTP_UNAUTHORIZED, "Unauthorized user access");
             }
         } catch (TokenExpiredException $e) {

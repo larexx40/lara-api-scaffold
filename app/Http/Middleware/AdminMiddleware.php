@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Enums\UserType;
 use App\Traits\ApiResponse;
 use Closure;
 use Illuminate\Http\Request;
@@ -23,7 +24,7 @@ class AdminMiddleware
     {
         try {
             $user = JWTAuth::parseToken()->authenticate();
-            if (!$user || $user->user_type !== 'admin') {
+            if (!$user || $user->user_type !== UserType::ADMIN->value) {
                 return $this->errorResponse(null, Response::HTTP_UNAUTHORIZED, "Unauthorized user access");
             }
 
