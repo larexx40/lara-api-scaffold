@@ -8,9 +8,15 @@ Route::get('/', function () {
 
 //v1 routes
 Route::prefix('v1')->group(function () {
-    require __DIR__ . '/v1/auth.php';
-    // require __DIR__ . '/v1/users.php';
-    // require __DIR__ . '/v1/merchants.php';
+    Route::prefix('auth')->group(function () {
+        require __DIR__ . '/v1/auth.php';
+    });
+    // Route::prefix('users')->group(function () {
+    //     require __DIR__ . '/v1/users.php';
+    // });
+    // Route::prefix('merchants')->group(function () {
+    //     require __DIR__ . '/v1/merchants.php';
+    // });
 });
 
 // v2 routes

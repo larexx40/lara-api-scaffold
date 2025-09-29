@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\Auth\ForgotPasswordRequest;
 use App\Http\Requests\User\Auth\LoginRequest;
+use App\Http\Requests\User\Auth\NewOtpRequest;
 use App\Http\Requests\User\Auth\RegisterRequest;
 use App\Http\Requests\User\Auth\ResetPasswordRequest;
 use App\Http\Requests\User\Auth\VerifyAccountRequest;
@@ -59,6 +60,12 @@ class AuthController extends Controller
             return $this->errorResponse(null, 401, 'Refresh token is required');
         }
         return $this->authService->refreshToken($refreshToken);
+    }
+
+    public function newOtp(NewOtpRequest $request)
+    {
+        $input = $request->validated();
+        return $this->authService->newOtp($input);
     }
 
     public function logout()

@@ -32,7 +32,7 @@ class VerifyAccountRequest extends FormRequest
     public function messages()
     {
         return [
-            'otp.regex' => 'The pin must be exactly 6 digits.',
+            'otp.regex' => 'The otp must be exactly 6 digits.',
             'email.exists' => 'Account with email does not exist.',
         ];
     }
